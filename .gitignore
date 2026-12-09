@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# env
+.env
+.env*.local
+
+# figma source & docs
+*.fig
+README.md
+AGENTS.md
+
+# misc
+.DS_Store
+*.log
