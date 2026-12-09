@@ -20,7 +20,7 @@ export function ServicesSection({ onOpenAuth }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="relative w-full overflow-hidden bg-[#0a0909] py-20"
+      className="relative w-full overflow-hidden bg-black py-20"
     >
       {/* Background mesh/wave image */}
       <div className="pointer-events-none absolute inset-0 opacity-20">

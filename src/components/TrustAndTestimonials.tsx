@@ -139,7 +139,7 @@ export function TrustAndTestimonials() {
       </section>
 
       {/* Client Feedback / Testimonials */}
-      <section className="relative w-full overflow-hidden bg-[#0a0909] py-20">
+      <section className="relative w-full overflow-hidden bg-black py-20">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-[60px] px-4 sm:px-6 lg:px-8">
           <div className="flex max-w-[885px] flex-col items-center gap-4 text-center">
             <SectionTag label="Testimonial" />

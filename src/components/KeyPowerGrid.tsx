@@ -12,7 +12,7 @@ interface Props {
 
 export function KeyPowerGrid({ onOpenAuth }: Props) {
   return (
-    <section className="relative w-full overflow-hidden bg-[#0a0909] py-20">
+    <section className="relative w-full overflow-hidden bg-black py-20">
       {/* Background horizontal orange aura */}
       <div
         className="pointer-events-none absolute left-1/2 top-[34%] h-[380px] w-[1300px] -translate-x-1/2 rounded-full opacity-25 blur-[130px]"
@@ -44,7 +44,7 @@ export function KeyPowerGrid({ onOpenAuth }: Props) {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: (idx % 3) * 0.08 }}
                 whileHover={{ y: -4 }}
-                className="flex flex-col gap-7 rounded-[20px] border border-[#8f542e]/60 p-8 transition-all hover:border-[#ff8a3d]"
+                className="flex min-h-[370px] flex-col gap-7 rounded-[20px] border border-[#8f542e]/60 p-8 transition-all hover:border-[#ff8a3d]"
                 style={{
                   background: isOrangeTop
                     ? "linear-gradient(180deg, rgba(255,138,61,0.32) 0%, #0a0909 92%)"

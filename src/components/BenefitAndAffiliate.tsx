@@ -16,7 +16,7 @@ export function BenefitAndAffiliate({ onOpenAuth }: Props) {
   return (
     <>
       {/* Who Can Benefit from Our SMM Services? */}
-      <section className="relative w-full overflow-hidden bg-[#0a0909] py-24">
+      <section className="relative w-full overflow-hidden bg-black py-24">
         {/* Subtle curved wave lines */}
         <div
           className="pointer-events-none absolute inset-0 opacity-20"

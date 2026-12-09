@@ -16,7 +16,7 @@ export function CountriesAndFaq({ onOpenAuth }: Props) {
   return (
     <>
       {/* Best SMM Panel Provider By Countries */}
-      <section className="relative w-full overflow-hidden bg-[#0a0909] py-24">
+      <section id="countries" className="relative w-full overflow-hidden bg-black py-24">
         {/* Radial orange ambient */}
         <div
           className="pointer-events-none absolute inset-0 opacity-25"

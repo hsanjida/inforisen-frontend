@@ -459,23 +459,44 @@ export const BLOG_POSTS = [
   },
 ];
 
-export const PAYMENT_LOGOS = [
-  { name: "Visa", type: "svg" as const },
-  { name: "Mastercard", type: "svg" as const },
-  { name: "American Express", type: "svg" as const },
-  { name: "UnionPay", type: "svg" as const },
-  { name: "bKash", type: "svg" as const },
-  { name: "Nagad", type: "svg" as const },
+export interface GatewayLogoItem {
+  name: string;
+  brand?: "visa" | "mastercard" | "amex" | "unionpay" | "bkash" | "nagad";
+  img?: string;
+}
+
+export const PAY_STATION_LOGOS: GatewayLogoItem[] = [
+  { name: "Visa", brand: "visa" },
+  { name: "Mastercard", brand: "mastercard" },
+  { name: "American Express", brand: "amex" },
+  { name: "UnionPay", brand: "unionpay" },
+  { name: "bKash", brand: "bkash" },
+  { name: "Nagad", brand: "nagad" },
   { name: "Rocket", img: "/figma/0978bfeec974a651150cc4ff3b18225a255d2eb6.png" },
   { name: "Upay", img: "/figma/238d4244d7ae205f7737f0f05d74e3a07e530fa9.png" },
-  { name: "OK Wallet", img: "/figma/1556dd117fafe6f6b65c1389019a4a12087a0089.png" },
-  { name: "Tap", img: "/figma/407b5a44fe953b9f00218b762ce7d3acb0d163e3.png" },
-  { name: "Islamic Wallet", img: "/figma/22a5808a3ac41488cab7b6707c93c71d4afd3a9f.png" },
-  { name: "CellFin", img: "/figma/238d4244d7ae205f7737f0f05d74e3a07e530fa9.png" },
-  { name: "MTB", img: "/figma/1556dd117fafe6f6b65c1389019a4a12087a0089.png" },
-  { name: "CityTouch", img: "/figma/407b5a44fe953b9f00218b762ce7d3acb0d163e3.png" },
-  { name: "Dmoney", img: "/figma/0978bfeec974a651150cc4ff3b18225a255d2eb6.png" },
-  { name: "MCash", img: "/figma/22a5808a3ac41488cab7b6707c93c71d4afd3a9f.png" },
-  { name: "DBBL Nexus", img: "/figma/22a5808a3ac41488cab7b6707c93c71d4afd3a9f.png" },
-  { name: "MeghnaPay", img: "/figma/238d4244d7ae205f7737f0f05d74e3a07e530fa9.png" },
+  { name: "Bank 1", img: "/figma/1556dd117fafe6f6b65c1389019a4a12087a0089.png" },
+  { name: "Bank 2", img: "/figma/407b5a44fe953b9f00218b762ce7d3acb0d163e3.png" },
+  { name: "Bank 3", img: "/figma/588df7477bf90600be09acc7d0e2a324b35eb5bc.png" },
+  { name: "Bank 4", img: "/figma/86c08f757c90d717e76cea0f4f9f4e3bd7f0d85d.png" },
+  { name: "Bank 5", img: "/figma/3e00ceb1c166d349635d418984ff14c9b9700373.png" },
+  { name: "CityTouch", img: "/figma/0b0b193f8227e72d419a296571836a0e78c918fc.png" },
+  { name: "Bank 6", img: "/figma/4d75b996018dea2821e994690cd617269f1450b8.png" },
+  { name: "Bank 7", img: "/figma/e3532d98ca50c364237045456f6d186ef8b68138.png" },
+];
+
+export const EPS_LOGOS: GatewayLogoItem[] = [
+  { name: "Visa", brand: "visa" },
+  { name: "Mastercard", brand: "mastercard" },
+  { name: "American Express", brand: "amex" },
+  { name: "Gateway Partner", img: "/figma/709fe1b81587915b402d1e21602bfaeb43baa9c4.png" },
+  { name: "UnionPay", brand: "unionpay" },
+  { name: "Rocket", img: "/figma/0978bfeec974a651150cc4ff3b18225a255d2eb6.png" },
+  { name: "Bank 1", img: "/figma/1556dd117fafe6f6b65c1389019a4a12087a0089.png" },
+  { name: "bKash", brand: "bkash" },
+  { name: "Bank 2", img: "/figma/407b5a44fe953b9f00218b762ce7d3acb0d163e3.png" },
+  { name: "Bank 8", img: "/figma/14a4573d77933361124bceb62b6294eb8ac6d4da.png" },
+  { name: "Nagad", brand: "nagad" },
+  { name: "Bank 7", img: "/figma/e3532d98ca50c364237045456f6d186ef8b68138.png" },
+  { name: "Upay", img: "/figma/238d4244d7ae205f7737f0f05d74e3a07e530fa9.png" },
+  { name: "Bank 4", img: "/figma/86c08f757c90d717e76cea0f4f9f4e3bd7f0d85d.png" },
 ];

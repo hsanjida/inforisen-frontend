@@ -19,7 +19,7 @@ export function KeyFeaturesAndStory({ onOpenAuth }: Props) {
   return (
     <>
       {/* Key Features of Our SMM Panel */}
-      <section id="features" className="relative w-full overflow-hidden bg-[#0a0909] py-20">
+      <section id="features" className="relative w-full overflow-hidden bg-black py-20">
         {/* Side Ambient Orange Glows */}
         <div className="pointer-events-none absolute -left-48 bottom-0 h-[480px] w-[480px] rounded-full bg-[#ff8a3d]/20 blur-[150px]" />
         <div className="pointer-events-none absolute -right-48 top-0 h-[480px] w-[480px] rounded-full bg-[#ff8a3d]/20 blur-[150px]" />

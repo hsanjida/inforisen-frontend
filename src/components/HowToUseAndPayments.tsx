@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { HOW_TO_STEPS } from "@/data/inforisenData";
 import { SectionTag } from "./SectionTag";
+import { PaymentBrandSvg, type PaymentBrandId } from "./PaymentBrandIcon";
 
 interface Props {
   onOpenAuth: (mode: "signin" | "signup") => void;
@@ -20,14 +21,19 @@ function StepBars({ count }: { count: number }) {
   );
 }
 
-const ORBIT_PAYMENTS = [
-  { name: "American Express", label: "AMEX", color: "#0077a6", pos: "left-[16%] top-[16%]" },
-  { name: "Mastercard", label: "MC", color: "#ea001b", pos: "right-[16%] top-[16%]" },
+const ORBIT_PAYMENTS: {
+  name: string;
+  brand?: PaymentBrandId;
+  img?: string;
+  pos: string;
+}[] = [
+  { name: "American Express", brand: "amex", pos: "left-[16%] top-[16%]" },
+  { name: "Mastercard", brand: "mastercard", pos: "right-[16%] top-[16%]" },
   { name: "NexusPay", img: "/figma/22a5808a3ac41488cab7b6707c93c71d4afd3a9f.png", pos: "left-1/2 -translate-x-1/2 top-[34%]" },
-  { name: "bKash", label: "bKash", color: "#e2136e", pos: "left-[28%] top-[54%]" },
-  { name: "Nagad", label: "Nagad", color: "#ed1c24", pos: "right-[28%] top-[54%]" },
-  { name: "Visa", label: "VISA", color: "#1d5b99", pos: "left-[8%] bottom-[12%]" },
-  { name: "UnionPay", label: "UnionPay", color: "#004a87", pos: "left-1/2 -translate-x-1/2 bottom-[6%]" },
+  { name: "bKash", brand: "bkash", pos: "left-[28%] top-[54%]" },
+  { name: "Nagad", brand: "nagad", pos: "right-[28%] top-[54%]" },
+  { name: "Visa", brand: "visa", pos: "left-[8%] bottom-[12%]" },
+  { name: "UnionPay", brand: "unionpay", pos: "left-1/2 -translate-x-1/2 bottom-[6%]" },
   { name: "Upay", img: "/figma/238d4244d7ae205f7737f0f05d74e3a07e530fa9.png", pos: "right-[8%] bottom-[12%]" },
 ];
 
@@ -35,7 +41,7 @@ export function HowToUseAndPayments({ onOpenAuth }: Props) {
   return (
     <>
       {/* How to Use Our SMM Panel */}
-      <section className="relative w-full overflow-hidden bg-[#0a0909] py-20">
+      <section className="relative w-full overflow-hidden bg-black py-20">
         {/* Subtle dot-grid / world-map radial glow */}
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 h-[680px] w-[960px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-15 blur-[120px]"
@@ -117,7 +123,7 @@ export function HowToUseAndPayments({ onOpenAuth }: Props) {
       </section>
 
       {/* Payment Methods Orbital Section */}
-      <section className="relative w-full overflow-hidden bg-[#0a0909] py-20">
+      <section className="relative w-full overflow-hidden bg-black py-20">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center px-4 sm:px-6 lg:px-8">
           <div className="flex max-w-[885px] flex-col items-center gap-4 text-center">
             <SectionTag label="Payment Methods" />
@@ -195,14 +201,9 @@ export function HowToUseAndPayments({ onOpenAuth }: Props) {
               >
                 {pm.img ? (
                   <img src={pm.img} alt={pm.name} className="h-9 w-9 object-contain sm:h-12 sm:w-12" />
-                ) : (
-                  <span
-                    className="text-center text-[10px] font-extrabold tracking-tight sm:text-xs"
-                    style={{ color: pm.color }}
-                  >
-                    {pm.label}
-                  </span>
-                )}
+                ) : pm.brand ? (
+                  <PaymentBrandSvg brand={pm.brand} className="h-7 w-11 sm:h-9 sm:w-14 object-contain" />
+                ) : null}
               </motion.div>
             ))}
           </div>

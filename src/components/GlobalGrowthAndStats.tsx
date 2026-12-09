@@ -67,7 +67,7 @@ export function GlobalGrowthAndStats() {
   return (
     <>
       {/* #1 Global Growth Platform™ */}
-      <section className="relative w-full overflow-hidden bg-[#0a0909] py-20">
+      <section className="relative w-full overflow-hidden bg-black py-20">
         {/* Decorative 4-point orange stars */}
         <div className="pointer-events-none absolute inset-0 mx-auto max-w-[1667px] opacity-60">
           {DECOR_STARS.map((s, idx) => (
@@ -135,7 +135,7 @@ export function GlobalGrowthAndStats() {
       </section>
 
       {/* Counter Section */}
-      <section className="relative w-full overflow-hidden bg-[#0a0909] pb-24 pt-10">
+      <section className="relative w-full overflow-hidden bg-black pb-24 pt-10">
         {/* Background subtle glowing stars */}
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-[420px] w-[420px] rounded-full bg-[#ff8a3d]/15 blur-[140px]" />
         <div className="pointer-events-none absolute -bottom-32 right-1/4 h-[420px] w-[420px] rounded-full bg-[#ff8a3d]/15 blur-[140px]" />

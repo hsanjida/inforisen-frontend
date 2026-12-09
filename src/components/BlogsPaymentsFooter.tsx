@@ -3,8 +3,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { BLOG_POSTS, PAYMENT_LOGOS } from "@/data/inforisenData";
+import { BLOG_POSTS, EPS_LOGOS, PAY_STATION_LOGOS, type GatewayLogoItem } from "@/data/inforisenData";
 import { SectionTag } from "./SectionTag";
+import { PaymentBrandSvg } from "./PaymentBrandIcon";
 
 interface Props {
   onOpenAuth: (mode: "signin" | "signup") => void;
@@ -23,7 +24,7 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
   return (
     <>
       {/* Our Blogs */}
-      <section id="blogs" className="relative w-full overflow-hidden bg-[#0a0909] py-24">
+      <section id="blogs" className="relative w-full overflow-hidden bg-black py-24">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-[60px] px-4 sm:px-6 lg:px-8">
           <div className="flex max-w-[619px] flex-col items-center gap-4 text-center">
             <SectionTag label="Our Blogs" />
@@ -91,17 +92,28 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
         </div>
       </section>
 
-      {/* Payment Logos Grid */}
-      <section className="relative w-full bg-[#0a0909] pb-24 pt-4">
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[20px] border border-[#ff8a3d]/70 bg-[#0d0a09]/90 p-6 sm:p-10">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 lg:grid-cols-6">
-              {PAYMENT_LOGOS.map((pm) => (
+      {/* Payment Logos Grid: Pay Station + EPS */}
+      <section id="payments" className="relative w-full bg-black pb-24 pt-12">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-[120px] px-4 sm:px-6 lg:px-8">
+          {/* Pay Station */}
+          <div className="relative rounded-[20px] border border-[#ff8a3d]/70 bg-black p-6 pt-12 sm:p-10 sm:pt-12">
+            <div className="absolute -top-11 left-6 flex items-center gap-3 rounded-2xl bg-black px-5 py-2 sm:left-24">
+              <div className="flex flex-col">
+                <span className="text-[14px] font-bold text-[#f7f2f2]">Verified by</span>
+                <img
+                  src="/figma/a65cc503acef43e90c01dd26489a4c9d742f8beb.png"
+                  alt="PayStation"
+                  className="h-11 w-auto object-contain"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+              {PAY_STATION_LOGOS.map((pm: GatewayLogoItem) => (
                 <div
                   key={pm.name}
                   className="group relative flex h-[100px] items-center justify-center overflow-hidden rounded-xl border border-[#8f542e]/80 bg-black p-4 transition-all hover:border-[#ff8a3d]"
                 >
-                  {/* Subtle orange corner flash */}
                   <div
                     className="pointer-events-none absolute -bottom-10 -right-10 h-28 w-28 rounded-full opacity-20 blur-xl transition-opacity group-hover:opacity-45"
                     style={{ background: "#ff8a3d" }}
@@ -110,13 +122,46 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
                     <img
                       src={pm.img}
                       alt={pm.name}
-                      className="relative z-10 h-12 w-auto max-w-[90px] object-contain"
+                      className="relative z-10 h-12 w-auto max-w-[96px] object-contain"
                     />
-                  ) : (
-                    <span className="relative z-10 text-center text-sm font-extrabold tracking-tight text-[#f7f2f2] group-hover:text-[#ff8a3d] transition-colors">
-                      {pm.name}
-                    </span>
-                  )}
+                  ) : pm.brand ? (
+                    <PaymentBrandSvg brand={pm.brand} className="relative z-10 h-9 w-auto max-w-[100px]" />
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* EPS */}
+          <div className="relative rounded-[20px] border border-[#ff8a3d]/70 bg-black p-6 pt-12 sm:p-10 sm:pt-12">
+            <div className="absolute -top-11 left-6 flex items-center gap-3 rounded-2xl bg-black px-5 py-2 sm:left-24">
+              <span className="text-[28px] font-bold text-[#0d6b4f] sm:text-[36px]">Pay With</span>
+              <img
+                src="/figma/99b20de0cca71f26a3409f8f1817701b9bdeaaa4.png"
+                alt="EPS"
+                className="h-14 w-auto object-contain sm:h-20"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+              {EPS_LOGOS.map((pm: GatewayLogoItem, idx: number) => (
+                <div
+                  key={`${pm.name}-${idx}`}
+                  className="group relative flex h-[100px] items-center justify-center overflow-hidden rounded-xl border border-[#8f542e]/80 bg-black p-4 transition-all hover:border-[#ff8a3d]"
+                >
+                  <div
+                    className="pointer-events-none absolute -bottom-10 -right-10 h-28 w-28 rounded-full opacity-20 blur-xl transition-opacity group-hover:opacity-45"
+                    style={{ background: "#ff8a3d" }}
+                  />
+                  {pm.img ? (
+                    <img
+                      src={pm.img}
+                      alt={pm.name}
+                      className="relative z-10 h-12 w-auto max-w-[96px] object-contain"
+                    />
+                  ) : pm.brand ? (
+                    <PaymentBrandSvg brand={pm.brand} className="relative z-10 h-9 w-auto max-w-[100px]" />
+                  ) : null}
                 </div>
               ))}
             </div>
