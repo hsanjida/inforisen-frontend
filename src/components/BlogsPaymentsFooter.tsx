@@ -96,14 +96,14 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
       <section id="payments" className="relative w-full bg-black pb-24 pt-12">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-[120px] px-4 sm:px-6 lg:px-8">
           {/* Pay Station */}
-          <div className="relative rounded-[20px] border border-[#ff8a3d]/70 bg-black p-6 pt-12 sm:p-10 sm:pt-12">
-            <div className="absolute -top-11 left-6 flex items-center gap-3 rounded-2xl bg-black px-5 py-2 sm:left-24">
+          <div className="relative rounded-[20px] border border-[#ff8a3d]/70 bg-black p-6 pt-14 sm:p-10 sm:pt-14">
+            <div className="absolute -top-11 left-6 flex items-center gap-3 rounded-2xl bg-black px-5 py-1.5 sm:left-24">
               <div className="flex flex-col">
-                <span className="text-[14px] font-bold text-[#f7f2f2]">Verified by</span>
+                <span className="text-[16px] font-bold leading-6 text-[#f7f2f2]">Verified by</span>
                 <img
-                  src="/figma/a65cc503acef43e90c01dd26489a4c9d742f8beb.png"
+                  src="/figma/paystation-logo.png"
                   alt="PayStation"
-                  className="h-11 w-auto object-contain"
+                  className="h-[52px] w-auto object-contain brightness-150 saturate-150"
                 />
               </div>
             </div>
@@ -114,10 +114,19 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
                   key={pm.name}
                   className="group relative flex h-[100px] items-center justify-center overflow-hidden rounded-xl border border-[#8f542e]/80 bg-black p-4 transition-all hover:border-[#ff8a3d]"
                 >
-                  <div
-                    className="pointer-events-none absolute -bottom-10 -right-10 h-28 w-28 rounded-full opacity-20 blur-xl transition-opacity group-hover:opacity-45"
-                    style={{ background: "#ff8a3d" }}
-                  />
+                  <svg
+                    viewBox="0 0 120 100"
+                    className="pointer-events-none absolute inset-0 h-full w-full opacity-20 blur-[6px] transition-opacity group-hover:opacity-40"
+                    fill="none"
+                  >
+                    <path
+                      d="M95 4L42 46L76 54L24 96"
+                      stroke="#ff8a3d"
+                      strokeWidth="14"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                   {pm.img ? (
                     <img
                       src={pm.img}
@@ -133,13 +142,15 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
           </div>
 
           {/* EPS */}
-          <div className="relative rounded-[20px] border border-[#ff8a3d]/70 bg-black p-6 pt-12 sm:p-10 sm:pt-12">
-            <div className="absolute -top-11 left-6 flex items-center gap-3 rounded-2xl bg-black px-5 py-2 sm:left-24">
-              <span className="text-[28px] font-bold text-[#0d6b4f] sm:text-[36px]">Pay With</span>
+          <div className="relative rounded-[20px] border border-[#ff8a3d]/70 bg-black p-6 pt-16 sm:p-10 sm:pt-16">
+            <div className="absolute -top-14 left-6 flex items-center gap-4 rounded-2xl bg-black px-6 py-1 sm:left-24">
+              <span className="text-[32px] font-bold leading-none text-[#0d6b4f] sm:text-[42px]">
+                Pay With
+              </span>
               <img
                 src="/figma/99b20de0cca71f26a3409f8f1817701b9bdeaaa4.png"
                 alt="EPS"
-                className="h-14 w-auto object-contain sm:h-20"
+                className="h-[80px] w-auto object-contain sm:h-[108px]"
               />
             </div>
 
@@ -149,10 +160,19 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
                   key={`${pm.name}-${idx}`}
                   className="group relative flex h-[100px] items-center justify-center overflow-hidden rounded-xl border border-[#8f542e]/80 bg-black p-4 transition-all hover:border-[#ff8a3d]"
                 >
-                  <div
-                    className="pointer-events-none absolute -bottom-10 -right-10 h-28 w-28 rounded-full opacity-20 blur-xl transition-opacity group-hover:opacity-45"
-                    style={{ background: "#ff8a3d" }}
-                  />
+                  <svg
+                    viewBox="0 0 120 100"
+                    className="pointer-events-none absolute inset-0 h-full w-full opacity-20 blur-[6px] transition-opacity group-hover:opacity-40"
+                    fill="none"
+                  >
+                    <path
+                      d="M95 4L42 46L76 54L24 96"
+                      stroke="#ff8a3d"
+                      strokeWidth="14"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                   {pm.img ? (
                     <img
                       src={pm.img}
@@ -169,9 +189,7 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
         </div>
       </section>
 
-      {/* Footer-Dark */}
-      <footer className="relative w-full overflow-hidden bg-[#06030f] pt-24">
-        {/* Radial Flare & Glow */}
+      <footer className="relative w-full overflow-hidden bg-black pt-24">
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[720px] opacity-40"
           style={{
@@ -181,24 +199,35 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
         />
 
         <div className="relative z-10 mx-auto flex max-w-[1400px] flex-col gap-12 px-4 sm:px-6 lg:px-8">
-          {/* Top Brand + Socials Row */}
-          <div className="flex flex-col justify-between gap-8 border-b border-[#ff8a3d]/30 pb-10 lg:flex-row lg:items-center">
+          <div className="relative flex flex-col justify-between gap-8 pb-10 lg:flex-row lg:items-center">
             <div className="flex max-w-[480px] flex-col gap-4">
-              <span
-                className="font-[family-name:var(--font-inter)] text-4xl font-extrabold tracking-tight"
-                style={{
-                  background: "linear-gradient(90deg, #fdf5a6 0%, #ff8a3d 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                Inforisen
-              </span>
+              <svg viewBox="0 0 280 54" className="h-[48px] w-[250px] overflow-visible" aria-label="Inforisen">
+                <defs>
+                  <linearGradient id="footerTopLogoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#fdf5a6" />
+                    <stop offset="100%" stopColor="#ff8a3d" />
+                  </linearGradient>
+                </defs>
+                <text
+                  x="0"
+                  y="42"
+                  fill="none"
+                  stroke="url(#footerTopLogoGrad)"
+                  strokeWidth="1.2"
+                  className="font-[family-name:var(--font-inter)] text-[44px] font-extrabold tracking-tight"
+                >
+                  Inforisen
+                </text>
+              </svg>
               <p className="text-[14px] leading-[1.6] text-[#d2d2d2]">
                 We are the World&apos;s best and cheapest wholesale SMM Panel services provider. All
                 of our panels are cost-effective and genuine, with no bots or fake content.
               </p>
             </div>
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px]"
+              style={{ background: "linear-gradient(90deg, #fdf5a6 0%, #ff8a3d 100%)" }}
+            />
 
             <div className="flex flex-col gap-3">
               <h3 className="text-[18px] text-[#ff8a3d]">Follow Us On Social Media</h3>
@@ -333,8 +362,7 @@ export function BlogsPaymentsFooter({ onOpenAuth }: Props) {
             </div>
           </div>
 
-          {/* Copyright Bar */}
-          <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-[14px] text-[#f7f2f2] md:flex-row md:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 pt-6 text-[14px] text-[#f7f2f2] md:flex-row md:items-center">
             <p>
               © Copyright 2026 inforisen | Owned and Operated by IT ORM | Trade License
               (TRAD/CHTG/001212/2025)

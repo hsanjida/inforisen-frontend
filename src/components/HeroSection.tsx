@@ -131,21 +131,13 @@ export function HeroSection({ onOpenAuth }: HeroSectionProps) {
           className="relative flex w-full max-w-[730px] flex-col items-center justify-center"
         >
           <div className="relative h-[460px] w-full max-w-[660px] sm:h-[580px] lg:h-[660px]">
-            {/* Orange Circle Backdrop */}
-            <div
-              className="absolute left-1/2 top-[24%] h-[330px] w-[330px] -translate-x-1/2 rounded-full sm:h-[440px] sm:w-[440px] lg:h-[511px] lg:w-[511px]"
-              style={{
-                background: "linear-gradient(180deg, #ef4b07 0%, #c63508 100%)",
-                boxShadow: "0 0 90px rgba(239, 75, 7, 0.45)",
-              }}
-            />
-
-            {/* Vectary Texture overlay */}
-            <img
-              src="/figma/361b44d477baf1612c37d60e664df039edc61602.png"
-              alt="Decorative 3D texture"
-              className="pointer-events-none absolute left-1/2 top-[24%] h-[330px] w-[330px] -translate-x-1/2 rounded-full object-cover opacity-50 mix-blend-screen sm:h-[440px] sm:w-[440px] lg:h-[517px] lg:w-[517px]"
-            />
+            <div className="pointer-events-none absolute left-1/2 top-[24%] h-[330px] w-[330px] -translate-x-1/2 overflow-hidden rounded-full sm:h-[440px] sm:w-[440px] lg:h-[517px] lg:w-[517px]">
+              <img
+                src="/figma/361b44d477baf1612c37d60e664df039edc61602.png"
+                alt="Planetary sphere texture"
+                className="h-full w-full scale-125 object-cover"
+              />
+            </div>
 
             {/* Character */}
             <motion.img
@@ -174,22 +166,21 @@ export function HeroSection({ onOpenAuth }: HeroSectionProps) {
               className="pointer-events-none absolute bottom-[6%] right-0 z-20 w-[180px] sm:w-[260px] lg:w-[340px] drop-shadow-2xl"
             />
 
-            {/* Floating Inforisen Pill */}
             <div className="absolute bottom-[56px] left-1/2 z-30 -translate-x-1/2">
-              <div className="rounded-[20px] border border-[#ff8a3d] bg-[#1a1514]/90 px-8 py-3 backdrop-blur-md shadow-[0_12px_32px_rgba(255,138,61,0.3)]">
-                <span className="font-[family-name:var(--font-inter)] text-xl font-bold text-[#f7f2f2] sm:text-2xl">
+              <div className="relative flex h-[68px] w-[260px] items-center justify-center rounded-[20px] border border-white/15 bg-white/[0.06] backdrop-blur-md shadow-[0_8px_32px_rgba(255,138,61,0.22)] sm:w-[319px]">
+                <div className="pointer-events-none absolute inset-0 rounded-[20px] bg-[#ff8a3d]/20 blur-md" />
+                <span className="relative z-10 font-[family-name:var(--font-inter)] text-xl font-bold text-[#f7f2f2] sm:text-[28px]">
                   Inforisen
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Bottom 6-Icon Social Glass Bar */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
-            className="relative z-30 -mt-6 flex flex-wrap items-center justify-center gap-2 rounded-[20px] border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-xl shadow-2xl sm:gap-3 sm:px-8 sm:py-5"
+            className="relative z-30 -mt-6 flex w-full max-w-[542px] flex-nowrap items-center justify-center gap-1 rounded-[20px] border border-white/10 bg-white/[0.04] px-4 py-4 backdrop-blur-md shadow-2xl sm:gap-1.5 sm:px-6 sm:py-5"
           >
             {HERO_SOCIALS.map((social) => (
               <motion.a
@@ -198,7 +189,7 @@ export function HeroSection({ onOpenAuth }: HeroSectionProps) {
                 whileHover={{ scale: 1.14, y: -4 }}
                 transition={{ type: "spring", stiffness: 400, damping: 18 }}
                 title={social.name}
-                className="flex h-12 w-12 items-center justify-center rounded-xl sm:h-16 sm:w-16 lg:h-20 lg:w-20"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 lg:h-[74px] lg:w-[74px]"
               >
                 <img
                   src={social.src}

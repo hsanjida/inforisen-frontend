@@ -51,18 +51,29 @@ export function PaymentBrandSvg({
     case "amex":
       return (
         <svg viewBox="0 0 110 34" className={className} fill="none">
-          <rect x="2" y="2" width="106" height="30" rx="4" fill="#006fcf" />
           <text
             x="55"
-            y="22"
+            y="15"
             textAnchor="middle"
-            fill="#ffffff"
+            fill="#006fcf"
             fontFamily="Inter, sans-serif"
             fontWeight="900"
-            fontSize="13"
-            letterSpacing="0.5"
+            fontSize="12"
+            letterSpacing="0.6"
           >
-            AMERICAN EXPRESS
+            AMERICAN
+          </text>
+          <text
+            x="55"
+            y="29"
+            textAnchor="middle"
+            fill="#006fcf"
+            fontFamily="Inter, sans-serif"
+            fontWeight="900"
+            fontSize="12"
+            letterSpacing="0.6"
+          >
+            EXPRESS
           </text>
         </svg>
       );

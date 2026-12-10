@@ -28,7 +28,7 @@ export function KeyFeaturesAndStory({ onOpenAuth }: Props) {
           <div className="flex max-w-[885px] flex-col items-center gap-4 text-center">
             <SectionTag label="Key Features" />
             <h2 className="font-mono text-[24px] font-medium leading-[1.35] text-[#f7f2f2] sm:text-[28px]">
-              Key Features of Our SMM Panel
+              Key Features of <span className="text-[#ff8a3d]">Our SMM Panel</span>
             </h2>
             <p className="max-w-[575px] text-[14px] font-medium leading-[1.6] text-[#d2d2d2]">
               From API integration to drip-feed control, every feature in our SMM panel is built to

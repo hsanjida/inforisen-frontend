@@ -136,9 +136,18 @@ export function GlobalGrowthAndStats() {
 
       {/* Counter Section */}
       <section className="relative w-full overflow-hidden bg-black pb-24 pt-10">
-        {/* Background subtle glowing stars */}
-        <div className="pointer-events-none absolute -bottom-32 left-1/4 h-[420px] w-[420px] rounded-full bg-[#ff8a3d]/15 blur-[140px]" />
-        <div className="pointer-events-none absolute -bottom-32 right-1/4 h-[420px] w-[420px] rounded-full bg-[#ff8a3d]/15 blur-[140px]" />
+        <div
+          className="pointer-events-none absolute -left-48 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rotate-45 opacity-40 blur-[110px]"
+          style={{
+            background: "radial-gradient(circle, #ff8a3d 0%, rgba(254,101,17,0.4) 45%, transparent 75%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute -right-48 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rotate-45 opacity-40 blur-[110px]"
+          style={{
+            background: "radial-gradient(circle, #ff8a3d 0%, rgba(254,101,17,0.4) 45%, transparent 75%)",
+          }}
+        />
 
         <div className="relative z-10 mx-auto flex max-w-[1400px] flex-col items-center gap-[60px] px-4 sm:px-6 lg:px-8">
           <div className="flex w-full flex-col gap-[31px]">
@@ -155,7 +164,9 @@ export function GlobalGrowthAndStats() {
                   className="group relative flex h-[186px] flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border border-[#8f542e]/40 p-6 text-center transition-all hover:border-[#ff8a3d]"
                   style={{
                     background:
-                      "linear-gradient(180deg, #231f20 0%, #1c1717 50%, rgba(255, 119, 0, 0.35) 100%)",
+                      idx % 2 === 0
+                        ? "linear-gradient(135deg, #231f20 0%, #1c1717 58%, rgba(255, 119, 0, 0.5) 100%)"
+                        : "linear-gradient(225deg, #231f20 0%, #1c1717 58%, rgba(255, 119, 0, 0.5) 100%)",
                   }}
                 >
                   <StatIcon type={stat.icon} />
@@ -182,7 +193,9 @@ export function GlobalGrowthAndStats() {
                   className="group relative flex h-[186px] flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border border-[#8f542e]/40 p-6 text-center transition-all hover:border-[#ff8a3d]"
                   style={{
                     background:
-                      "linear-gradient(180deg, #231f20 0%, #1c1717 50%, rgba(255, 119, 0, 0.35) 100%)",
+                      idx % 2 === 0
+                        ? "linear-gradient(135deg, #231f20 0%, #1c1717 58%, rgba(255, 119, 0, 0.5) 100%)"
+                        : "linear-gradient(225deg, #231f20 0%, #1c1717 58%, rgba(255, 119, 0, 0.5) 100%)",
                   }}
                 >
                   <StatIcon type={stat.icon} />

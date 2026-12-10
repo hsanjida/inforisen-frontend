@@ -144,7 +144,9 @@ export function TrustAndTestimonials() {
           <div className="flex max-w-[885px] flex-col items-center gap-4 text-center">
             <SectionTag label="Testimonial" />
             <h2 className="font-mono text-[24px] font-medium leading-[1.35] text-[#f7f2f2] sm:text-[28px]">
-              Client feedback on our Cheap SMM Panel Services
+              Client feedback on our
+              <br />
+              <span className="text-[#ff8a3d]">Cheap SMM Panel Services</span>
             </h2>
             <p className="max-w-[636px] text-[14px] font-medium leading-[1.6] text-[#d2d2d2]">
               Nothing speaks louder than the voices of satisfied customers. At inforisen, we pride
@@ -177,7 +179,7 @@ export function TrustAndTestimonials() {
                         <div className="card-gold-border flex min-h-[245px] flex-col gap-6 rounded-[20px] p-8 sm:p-10">
                           <div className="inline-flex w-fit items-center gap-1 rounded-lg bg-[#1a1a1a] px-2.5 py-2">
                             {Array.from({ length: 5 }).map((_, s) => (
-                              <Star key={s} className="h-4 w-4 fill-[#ff8a3d] text-[#ff8a3d]" />
+                              <Star key={s} className="h-4 w-4 fill-white text-white" />
                             ))}
                           </div>
                           <p className="text-[14px] font-normal leading-[1.65] text-[#d2d2d2]">
@@ -220,6 +222,12 @@ export function TrustAndTestimonials() {
             </button>
 
             <div className="relative h-2.5 flex-1 rounded-full bg-[#8c8c8c]/40">
+              {/* 5 vertical tick markers */}
+              <div className="pointer-events-none absolute inset-0 flex justify-between px-[16%]">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <span key={i} className="h-full w-[1px] bg-[#f1f1f1]/45" />
+                ))}
+              </div>
               <motion.div
                 animate={{ width: `${progressPct}%` }}
                 transition={{ type: "spring", stiffness: 260, damping: 28 }}
@@ -228,7 +236,16 @@ export function TrustAndTestimonials() {
                   background: "linear-gradient(90deg, #4bf2b7 0%, #ff8a3d 42%, #fdf5a6 96%)",
                 }}
               >
-                <span className="absolute -right-2.5 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-2 border-[#ff7700] bg-black shadow-[0_0_10px_#ff7700]" />
+                <span
+                  className="absolute -right-2.5 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-black p-[2px] shadow-[0_0_10px_#ff7700]"
+                  style={{
+                    border: "2px solid transparent",
+                    backgroundImage:
+                      "linear-gradient(#000000, #000000), linear-gradient(135deg, #ff7700 0%, #7f60f9 100%)",
+                    backgroundOrigin: "border-box",
+                    backgroundClip: "padding-box, border-box",
+                  }}
+                />
               </motion.div>
             </div>
 
