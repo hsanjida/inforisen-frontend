@@ -16,7 +16,6 @@ next-env.d.ts
 
 # figma source & docs
 *.fig
-README.md
 AGENTS.md
 
 # misc
